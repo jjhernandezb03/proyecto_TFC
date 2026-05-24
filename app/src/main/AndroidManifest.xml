@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/logo_portada"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:roundIcon="@drawable/logo_portada"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Proyecto_TFC">
+        <activity android:name=".administrador.pantallasModificarProductos.PantallaEditarProductos"
+            android:exported="false" />
+        <activity
+            android:name=".menu_Abajo.PantallaHistorialCompras"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.pantallasVerUsuarios.PantallaVerUsuarios"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.pantallasBorrarProductos.ListaBorrarProductos"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.pantallasBorrarProductos.Pantalla_eleccionCategoria"
+            android:exported="false" />
+        <activity
+            android:name=".detallesProductos.Detalle_Calzado"
+            android:exported="false" />
+        <activity
+            android:name=".detallesProductos.Detalle_Perfume"
+            android:exported="false"
+            android:theme="@style/Theme.Proyecto_TFC" />
+        <activity
+            android:name=".menu_Abajo.perfil_misOutfits.PantallasOutfits"
+            android:exported="false" />
+        <activity
+            android:name=".menu_Arriba.recicleCarrito.PantallaCarritoCompra"
+            android:exported="false"
+            android:theme="@style/Theme.Proyecto_TFC" />
+        <activity
+            android:name=".menu_Arriba.recicleCarrito.Splash_Pago"
+            android:exported="false" />
+        <activity
+            android:name=".detallesProductos.Detalle_Productos"
+            android:exported="false" />
+        <activity
+            android:name=".menu_Arriba.recicleCarrito.AdaptadorProductoCarrito"
+            android:exported="false"
+            android:theme="@style/Theme.Proyecto_TFC"
+            tools:ignore="Instantiatable" />
+        <activity
+            android:name=".administrador.InicioSesionAdministrador"
+            android:exported="false"
+            android:theme="@style/Theme.Proyecto_TFC" />
+        <activity
+            android:name=".EleccionAcceso"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.PantallaCodigoAdmin"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.pantallasNuevoProductos.PantallaNuevoProducto"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.PantallaAdministrador"
+            android:exported="false" />
+        <activity
+            android:name=".PantallaPrincipal"
+            android:exported="false" />
+        <activity
+            android:name=".Splash.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Proyecto_TFC">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MainActivity_IncioRegistro"
+            android:exported="true" />
+    </application>
+
+</manifest>

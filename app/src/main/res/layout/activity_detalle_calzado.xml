@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#f5f5f5">
+
+    <!-- Header naranja con flecha y botón probador -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F88D1C"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:paddingTop="40dp"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/botonvolverDetalle"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/fondo_redondo_transparente"
+            android:backgroundTint="#4Dffffff"
+            android:padding="8dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Detalles del producto"
+            android:textColor="#2d1a00"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/imagenFavoritos"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/probador_trasparente"
+            android:scaleType="fitCenter" />
+
+    </LinearLayout>
+
+    <!-- Imagen del producto -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F88D1C"
+        android:gravity="center"
+        android:paddingBottom="20dp">
+
+        <ImageView
+            android:id="@+id/productoImagen"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:background="@color/white"
+            android:elevation="8dp"
+            android:padding="8dp"
+            android:scaleType="centerCrop" />
+
+    </LinearLayout>
+
+    <!-- Contenido -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/fondo_opciones"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Nombre y precio -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/nombreProducto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#2d1a00"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/categoriaProducto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#999999"
+                    android:textSize="12sp"
+                    android:layout_marginTop="3dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fondo_botones_categorias"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/precioProducto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#F88D1C"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#f0e0d0"
+            android:layout_marginBottom="14dp" />
+
+        <!-- Tallas numéricas -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Selecciona tu talla"
+            android:textColor="#2d1a00"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn36"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="@color/white"
+                    android:padding="0dp"
+                    android:text="36"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/btn37"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="@color/white"
+                    android:padding="0dp"
+                    android:text="37"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/btn38"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="@color/white"
+                    android:padding="0dp"
+                    android:text="38"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/btn40"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="@color/white"
+                    android:padding="0dp"
+                    android:text="40"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/btn41"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="@color/white"
+                    android:padding="0dp"
+                    android:text="41"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/btn42"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="@color/white"
+                    android:padding="0dp"
+                    android:text="42"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/btn43"
+                    android:layout_width="64dp"
+                    android:layout_height="52dp"
+                    android:backgroundTint="@color/white"
+                    android:padding="0dp"
+                    android:text="43"
+                    android:textColor="@color/black" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+    <!-- Botón carrito -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:padding="16dp">
+
+        <Button
+            android:id="@+id/botonreservar"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:backgroundTint="#2d1a00"
+            android:text="🛒 Añadir al carrito de compras"
+            android:textColor="#FDBC11"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</LinearLayout>

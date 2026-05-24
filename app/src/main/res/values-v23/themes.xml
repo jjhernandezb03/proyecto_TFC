@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.Proyecto_TFC" parent="Base.Theme.Proyecto_TFC">
+        <!-- Transparent system bars for edge-to-edge. -->
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+        <item name="android:windowBackground">@drawable/logo_inicio_aplicacion</item>
+
+
+        <!-- Cambiar el logo de la portada , para que tenga el fondo de la aplicacion y ponerlo con otro nombre   -->
+    </style>
+</resources>

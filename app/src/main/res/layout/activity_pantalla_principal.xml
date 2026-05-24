@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blancoOscuro"
+    android:orientation="vertical">
+
+    <!-- Menú arriba -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/menuArriba"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="16dp"
+            android:paddingTop="20dp"
+            android:background="@color/blancoOscuro"
+            app:menu="@menu/menu_arriba"
+            app:title="ShoppingSmart"
+            app:titleTextColor="#2d1a00" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- CONTENIDO -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/fragment_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/buscador"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_margin="16dp"
+            android:background="@drawable/fondo_buscador"
+            app:iconifiedByDefault="false"
+            app:queryHint="Buscar productos..." />
+
+        <!-- BOTONES -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/orange"
+            android:padding="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnTodo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Todo"
+                    android:background="@drawable/fondo_botones_categorias"/>
+
+                <Button
+                    android:id="@+id/btnPerfume"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Perfumes"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/fondo_botones_categorias"/>
+
+                <Button
+                    android:id="@+id/btnRopa"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Ropa"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/fondo_botones_categorias"/>
+
+                <Button
+                    android:id="@+id/btnCalzado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Calzado"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/fondo_botones_categorias"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerProductos"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+
+
+    </LinearLayout>
+
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/menuAbajo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/blue"
+        app:itemIconTint="@color/azulOscuro"
+        app:itemTextColor="@color/azulOscuro"
+        app:menu="@menu/menu_abajo" />
+
+
+
+
+</LinearLayout>
+

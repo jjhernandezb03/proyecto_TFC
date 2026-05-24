@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+
+
+    <item
+        android:id="@+id/menu_casa"
+        android:icon="@drawable/casa"
+        android:title="Principal" />
+
+    <item
+        android:id="@+id/menu_probador"
+        android:icon="@drawable/probador"
+        android:title="Probador" />
+
+    <item
+        android:id="@+id/menu_perfil"
+        android:icon="@drawable/logo_perfil"
+        android:title="Perfil" />
+
+
+
+
+
+
+</menu>

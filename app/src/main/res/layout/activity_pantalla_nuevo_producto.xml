@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="740dp"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/orange">
+
+    <!-- TÍTULO -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Añadir producto"
+        android:textColor="#2d1a00"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <!-- NOMBRE -->
+    <TextView
+        android:text="Nombre :"
+        android:textColor="#2d1a00"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/editNombreProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ej: Camiseta Nike" />
+
+    <!-- COLECCIÓN -->
+    <TextView
+        android:text="Colección :"
+        android:textColor="#2d1a00"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Spinner
+        android:id="@+id/spinnerColeccion"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@android:drawable/btn_dropdown"
+        android:spinnerMode="dropdown"/>
+
+    <!-- CATEGORÍA -->
+    <TextView
+        android:text="Categoría :"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/editCategoriaProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ej: camiseta" />
+
+    <!-- PRECIO -->
+    <TextView
+        android:text="Precio :"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/editPrecioProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="numberDecimal"
+        android:hint="29.99" />
+
+    <!-- IMAGEN -->
+    <TextView
+        android:text="Imagen:"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/editImagenProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Se rellena automáticamente"
+        android:inputType="textUri" />
+
+    <!-- INFO -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1. Busca imagen en Google  2. Descárgala  3. Selecciónala aquí"
+        android:textSize="12sp"
+        android:textColor="#555"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- BOTÓN GOOGLE -->
+    <Button
+        android:id="@+id/btnGoogle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/blue"
+        android:text="Abrir Google Imágenes" />
+
+    <!-- BOTÓN SELECTOR -->
+    <Button
+        android:id="@+id/btnSeleccionarImagen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/yellow"
+        android:text="Seleccionar imagen descargada" />
+
+    <!-- GUARDAR / CANCELAR -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <Button
+            android:id="@+id/btnGuardar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#2d1a00"
+            android:text="Guardar"
+            android:textColor="#FDBC11" />
+
+        <Button
+            android:id="@+id/btnCancelar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#f0e0d0"
+            android:text="Cancelar"
+            android:textColor="#2d1a00" />
+
+    </LinearLayout>
+
+</LinearLayout>

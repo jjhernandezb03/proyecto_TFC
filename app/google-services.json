@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "838310570367",
+    "project_id": "shopping-smart-daee8",
+    "storage_bucket": "shopping-smart-daee8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:838310570367:android:a5dd009d73c7c56cd9924a",
+        "android_client_info": {
+          "package_name": "com.example.proyecto_tfc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCP1pApnZeIVQRmA4LRLv1S97ZFjlkdLtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
