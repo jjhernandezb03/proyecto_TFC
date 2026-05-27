@@ -49,22 +49,30 @@ public class Splash_Pago extends AppCompatActivity {
         LinearLayout faseCompletado = findViewById(R.id.faseCompletado);
         ImageView iconoCarrito = findViewById(R.id.iconoCarrito);
 
-        // ScaleAnimation: animacion de vista que cambia el TAMAÑO de una vista
-        // En este caso hace que el carrito se agrande y se encoja en bucle.
+        /**cScaleAnimation sirve para cambiar el tamaño de una vista.
+         * En este caso hace que el icono del carrito
+         * se agrande y se encoja continuamente
+         * para crear un efecto de "pulso"  **/
+
         ScaleAnimation pulso = new ScaleAnimation(
                 1f, 1.1f,
                 1f, 1.1f,
                 Animation.RELATIVE_TO_SELF, 0.5f,
                 Animation.RELATIVE_TO_SELF, 0.5f
         );
-        pulso.setDuration(600);
-        // Esta linea hace que al terminar la duracion de 600ms vuelva al tamaño original
-        pulso.setRepeatMode(Animation.REVERSE);
-        // Esta linea hacie que se repite infinitamente
-        pulso.setRepeatCount(Animation.INFINITE);
-        // Esta linea hace que empieze la animacion en el carrito
-        iconoCarrito.startAnimation(pulso);
 
+            //Esta linea indica que tarda 600 milisegundos en agrandarse
+            pulso.setDuration(600);
+
+             // Cuando termina de crecer,
+            // vuelve al tamaño original
+            pulso.setRepeatMode(Animation.REVERSE);
+
+            // Y esta liena hace que la animación se repita infinitamente
+            pulso.setRepeatCount(Animation.INFINITE);
+
+            // Esta linea hace que empieze la animacion en el carrito
+            iconoCarrito.startAnimation(pulso);
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
 

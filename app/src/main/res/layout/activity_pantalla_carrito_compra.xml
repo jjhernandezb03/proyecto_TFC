@@ -139,7 +139,7 @@
         <Button
             android:id="@+id/btnComprar"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="wrap_content"
             android:backgroundTint="#2d1a00"
             android:text="🛒 Proceder al pago"
             android:textColor="#FDBC11"

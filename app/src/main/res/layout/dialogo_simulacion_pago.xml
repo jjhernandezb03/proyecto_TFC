@@ -36,7 +36,7 @@
         android:layout_height="wrap_content"
         android:textColorHint="@color/grey"
         android:textColor="@color/black"
-        android:hint=" Campo para el nombre"/>
+        android:hint=" Escribe aqui un nombre"/>
 
 
 
@@ -45,7 +45,7 @@
         android:id="@+id/calleDialogo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Campo para la calle"
+        android:hint="Escribe aqui una dirrecion (calle)"
         android:textColor="@color/black"
         android:textColorHint="@color/grey"
         android:layout_marginTop="12dp"/>

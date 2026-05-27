@@ -19,93 +19,109 @@
             android:id="@+id/menuArriba"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:paddingStart="16dp"
-            android:paddingTop="20dp"
             android:background="@color/blancoOscuro"
+            android:paddingStart="15dp"
+            android:paddingTop="20dp"
             app:menu="@menu/menu_arriba"
             app:title="ShoppingSmart"
             app:titleTextColor="#2d1a00" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- CONTENIDO -->
+    <!-- CONTENEDOR ÚNICO CON WEIGHT -->
     <LinearLayout
+        android:id="@+id/contenedorPantalla"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
+        <!-- FRAGMENTOS (probador / perfil) -->
         <FrameLayout
             android:id="@+id/fragment_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
-
-        <androidx.appcompat.widget.SearchView
-            android:id="@+id/buscador"
+        <!-- TIENDA -->
+        <LinearLayout
+            android:id="@+id/contenedorPrincipal"
             android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:layout_margin="16dp"
-            android:background="@drawable/fondo_buscador"
-            app:iconifiedByDefault="false"
-            app:queryHint="Buscar productos..." />
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-        <!-- BOTONES -->
-        <HorizontalScrollView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/orange"
-            android:padding="10dp"
-            android:scrollbars="none">
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/buscador"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/fondo_buscador"
+                app:iconifiedByDefault="false"
+                app:queryHint="Buscar productos..." />
 
-            <LinearLayout
+            <!-- BOTONES -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/orange"
+                android:padding="10dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnTodo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="Todo"
+                        android:background="@drawable/fondo_botones_categorias"/>
+
+                    <Button
+                        android:id="@+id/btnPerfume"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="Perfumes"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/fondo_botones_categorias"/>
+
+                    <Button
+                        android:id="@+id/btnRopa"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="Ropa"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/fondo_botones_categorias"/>
+
+                    <Button
+                        android:id="@+id/btnCalzado"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="Calzado"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/fondo_botones_categorias"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <ProgressBar
+                android:id="@+id/progressBar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/orange"
+                android:visibility="gone" />
 
-                <Button
-                    android:id="@+id/btnTodo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Todo"
-                    android:background="@drawable/fondo_botones_categorias"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerProductos"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
 
-                <Button
-                    android:id="@+id/btnPerfume"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Perfumes"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/fondo_botones_categorias"/>
-
-                <Button
-                    android:id="@+id/btnRopa"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Ropa"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/fondo_botones_categorias"/>
-
-                <Button
-                    android:id="@+id/btnCalzado"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Calzado"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/fondo_botones_categorias"/>
-            </LinearLayout>
-        </HorizontalScrollView>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerProductos"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
-
-
+        </LinearLayout>
 
     </LinearLayout>
-
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/menuAbajo"
@@ -116,8 +132,4 @@
         app:itemTextColor="@color/azulOscuro"
         app:menu="@menu/menu_abajo" />
 
-
-
-
 </LinearLayout>
-

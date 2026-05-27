@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="770dp"
+    android:layout_height="match_parent"
     android:background="@drawable/fondo_de_pantalla_aplicacion">
 
     <LinearLayout
@@ -41,7 +41,7 @@
         <!-- Contenido -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="620dp"
+            android:layout_height="550dp"
             android:layout_weight="1"
             android:background="@color/white"
             android:orientation="vertical"
@@ -87,9 +87,9 @@
                 android:id="@+id/layoutCorreoRecuperacion"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
-                android:background="@color/azulOscuro"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="24dp"
+                android:background="@color/azulOscuro">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editCorreoRecuperacion"

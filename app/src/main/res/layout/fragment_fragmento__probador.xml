@@ -10,7 +10,7 @@
     <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="wrap_content"
         android:background="@color/orange"
         android:gravity="center_vertical"
         android:paddingHorizontal="18dp">
@@ -35,15 +35,6 @@
             android:textColor="@color/orange"
             android:textSize="12sp"
             android:textStyle="bold" />
-
-        <!-- <ImageView
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:background="@drawable/fondo_color_principal"
-            android:padding="8dp"
-            android:src="@drawable/reinicio" />-->
-
-
     </LinearLayout>
 
     <!-- CONTENIDO -->
@@ -56,19 +47,17 @@
 
         <!-- CAMISETAS -->
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="181dp"
-            android:layout_gravity="center_horizontal">
-            <!--  android:padding="12dp" -->
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/idCamisetas"
-                android:paddingTop="1dp"
                 android:layout_width="186dp"
                 android:layout_height="match_parent"
                 android:overScrollMode="never" />
         </LinearLayout>
-
 
         <View
             android:layout_width="match_parent"
@@ -76,10 +65,12 @@
             android:background="#000000"
             android:alpha="0.2"/>
 
+        <!-- PANTALONES -->
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="181dp"
-            android:layout_gravity="center_horizontal">
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/idPantalones"
@@ -88,17 +79,18 @@
                 android:overScrollMode="never" />
         </LinearLayout>
 
-
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="#000000"
             android:alpha="0.2"/>
 
+        <!-- ZAPATOS -->
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="192dp"
-            android:layout_gravity="center_horizontal">
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/idZapatos"
@@ -108,7 +100,5 @@
         </LinearLayout>
 
     </LinearLayout>
-
-
 
 </LinearLayout>

@@ -7,7 +7,10 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
@@ -81,19 +84,37 @@ public class PantallaPrincipal extends AppCompatActivity implements AdaptadorPro
         });
 
         // MENÚ ABAJO
-        menuAbajo = findViewById(R.id.menuAbajo);
+        BottomNavigationView menuAbajo = findViewById(R.id.menuAbajo);
+        LinearLayout contenedorPrincipal = findViewById(R.id.contenedorPrincipal);
+        FrameLayout fragmentContainer = findViewById(R.id.fragment_container);
         menuAbajo.setOnItemSelectedListener(item -> {
+
             Fragment fragment = null;
+
             if (item.getItemId() == R.id.menu_casa) {
-                Intent intent = new Intent(this, PantallaPrincipal.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
+
+                fragmentContainer.setVisibility(View.GONE);
+                contenedorPrincipal.setVisibility(View.VISIBLE);
+                menuArriba.setVisibility(View.VISIBLE);
+
                 return true;
-            } else if (item.getItemId() == R.id.menu_probador) {
-                getSupportActionBar().hide();
+            }
+
+            else if (item.getItemId() == R.id.menu_probador) {
+
+                contenedorPrincipal.setVisibility(View.GONE);
+                fragmentContainer.setVisibility(View.VISIBLE);
+                menuArriba.setVisibility(View.GONE);
+
                 fragment = new Fragmento_Probador();
-            } else if (item.getItemId() == R.id.menu_perfil) {
-                getSupportActionBar().hide();
+            }
+
+            else if (item.getItemId() == R.id.menu_perfil) {
+
+                contenedorPrincipal.setVisibility(View.GONE);
+                fragmentContainer.setVisibility(View.VISIBLE);
+                menuArriba.setVisibility(View.GONE);
+
                 fragment = new Fragmento_Perfil();
             }
 
@@ -103,8 +124,11 @@ public class PantallaPrincipal extends AppCompatActivity implements AdaptadorPro
                         .replace(R.id.fragment_container, fragment)
                         .commit();
             }
+
             return true;
         });
+
+
 
         // El SearchView es una barra de búsqueda que va filtrando
         // los productos en tiempo real mientras el usuario escribe

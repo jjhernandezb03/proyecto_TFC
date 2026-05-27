@@ -32,6 +32,7 @@
                     android:padding="20dp">
 
                     <!-- Nombre -->
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -53,11 +54,11 @@
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editNombre"
-                            android:imeOptions="actionNext"
-                        android:layout_width="match_parent"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:backgroundTint="@color/blancoOscuro"
                             android:hint="Escribe aquí un nombre"
+                            android:imeOptions="actionNext"
                             android:inputType="text"
                             android:textColor="@color/black" />
 
@@ -85,11 +86,11 @@
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editCorreo"
-                            android:imeOptions="actionNext"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:backgroundTint="@color/blancoOscuro"
                             android:hint="Escribe aquí un correo electrónico"
+                            android:imeOptions="actionNext"
                             android:inputType="textEmailAddress"
                             android:textColor="@color/black" />
 
@@ -111,18 +112,18 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="8dp"
-                        app:boxBackgroundColor="@color/white"
                         android:textColorHint="@color/black"
+                        app:boxBackgroundColor="@color/white"
                         app:errorEnabled="true"
                         app:passwordToggleEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editContraseña"
-                            android:imeOptions="actionNext"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:backgroundTint="@color/blancoOscuro"
                             android:hint="Escribe aquí una contraseña"
+                            android:imeOptions="actionNext"
                             android:inputType="textPassword"
                             android:textColor="@color/black" />
 
@@ -151,11 +152,11 @@
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editRepetirContraseña"
-                            android:imeOptions="actionDone"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:backgroundTint="@color/blancoOscuro"
                             android:hint="Repite la contraseña"
+                            android:imeOptions="actionDone"
                             android:inputType="textPassword"
                             android:textColor="@color/black" />
 

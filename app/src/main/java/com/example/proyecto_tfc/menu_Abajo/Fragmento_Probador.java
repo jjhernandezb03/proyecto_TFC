@@ -232,24 +232,42 @@ public class Fragmento_Probador extends Fragment {
                                 null, null, null
                         );
 
-                        // Categoría superior (camisas, camisetas, sudaderas)
-                        // Categoría media (pantalones, faldas, shorts)
-                        // Categoría inferior (zapatos, zapatillas)
-                        String outfit = p.getCategoria().toLowerCase();
 
+                        // Convierte la categoría a minúsculas para evitar problemas
+                        String outfit = p.getCategoria().toLowerCase();
+                        // Si el tipo de prodcto no coincide con ninguna
+                        // el producto simplemente no aparece en el probador
+
+
+                        // Si el tipo de producto contiene alguna de estas palabras,
+                        // la imagen se va a la sección de ARRIBA (parte superior del cuerpo)
                         if (outfit.contains("camisa") ||
                                 outfit.contains("camiseta") ||
                                 outfit.contains("sudadera") ||
                                 outfit.contains("abrigo")) {
                             listaArriba.add(p);
-                        } else if (outfit.contains("pantalon") ||
+                        }
+                        // Si el tipo de producto contiene alguna de estas palabras,
+                        // la imagen se va la sección del MEDIO (parte inferior del cuerpo)
+                        else if (outfit.contains("pantalon") ||
                                 outfit.contains("falda") ||
-                                outfit.contains("short")) {
+                                outfit.contains("short") ||
+                                outfit.contains("vestido")) {
                             listaMedio.add(p);
-                        } else if (outfit.contains("zapatos") ||
-                                outfit.contains("zapatillas")) {
+                        }
+                        // Si el tipo de producto contiene alguna de estas palabras,
+                        // la imagen se va a la sección de ABAJO (calzado)
+                        else if (outfit.contains("zapatos") ||
+                                outfit.contains("zapatillas") ||
+                                outfit.contains("chanclas") ||
+                                outfit.contains("zapatillas casa")) {
                             listaAbajo.add(p);
                         }
+
+
+
+
+
                     }
 
                     // Crea los adaptadores con las listas ya divididas por categoría

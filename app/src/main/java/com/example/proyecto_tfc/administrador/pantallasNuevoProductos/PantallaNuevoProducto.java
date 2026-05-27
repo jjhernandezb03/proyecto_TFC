@@ -17,6 +17,30 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
 import java.util.Map;
 
+
+/**
+ * Pantalla encargada de añadir nuevos productos a la base de datos.
+ *
+ * Esta clase permite al administrador:
+ * - Introducir nombre, categoría y precio del producto.
+ * - Seleccionar una colección mediante un Spinner.
+ * - Buscar imágenes en Google Imágenes.
+ * - Seleccionar una imagen desde la galería del dispositivo.
+ * - Subir imágenes a Cloudinary usando su SDK para Android.
+ * - Obtener automáticamente la URL pública de la imagen subida.
+ * - Guardar el producto en Firebase Firestore.
+ *
+ * Funcionamiento general:
+ * 1. El usuario selecciona una imagen desde la galería.
+ * 2. El SDK de Cloudinary sube la imagen a la nube.
+ * 3. Cloudinary devuelve una URL pública de la imagen.
+ * 4. La URL se guarda junto al resto de datos del producto.
+ * 5. Finalmente el producto se almacena en Firestore.
+ *
+ * También incluye validaciones básicas de campos
+ * y navegación para volver atrás o cancelar el proceso.
+ */
+
 public class PantallaNuevoProducto extends AppCompatActivity {
 
     private FirebaseFirestore db;
@@ -24,6 +48,10 @@ public class PantallaNuevoProducto extends AppCompatActivity {
     private Spinner spinnerColeccion;
     private String imagenSeleccionada;
     private ActivityResultLauncher<String> imagePickerLauncher;
+
+    // Estados de control
+    private boolean subidaEnCurso = false;
+    private boolean imagenYaSubida = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,61 +85,89 @@ public class PantallaNuevoProducto extends AppCompatActivity {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerColeccion.setAdapter(adapter);
 
-        // Selector de imagen de la galería
+        // Selector de imagen
         imagePickerLauncher = registerForActivityResult(
                 new ActivityResultContracts.GetContent(),
                 uri -> {
-                    if (uri != null) {
-                        editImagen.setText("Subiendo imagen...");
 
-                        // Sube la imagen a Cloudinary usando el url de la imagen seleccionada de la galería
+                    if (uri != null) {
+
+                        editImagen.setText("Subiendo imagen...");
+                        subidaEnCurso = true;
+                        imagenYaSubida = false;
+
+                        /*
+                         * SDK de Cloudinary:
+                         * se encarga de toda la comunicación con la API
+                         */
                         MediaManager.get().upload(uri)
+
                                 .unsigned("shoppingsmart_preset")
+
                                 .callback(new UploadCallback() {
 
-                                    // Se ejecuta cuando la imagen se sube correctamente
                                     @Override
                                     public void onSuccess(String requestId, Map resultData) {
-                                        // resultData contiene toda la info de la imagen subida
-                                        // secure_url es la URL pública de Cloudinary con https
-                                        imagenSeleccionada = resultData.get("secure_url").toString();
-                                        editImagen.setText("Imagen subida ");
-                                        Toast.makeText(PantallaNuevoProducto.this, "Imagen subida correctamente", Toast.LENGTH_SHORT).show();
+
+                                        imagenSeleccionada =
+                                                resultData.get("secure_url").toString();
+
+                                        editImagen.setText("Imagen subida correctamente");
+
+                                        Toast.makeText(PantallaNuevoProducto.this,
+                                                "Imagen subida correctamente",
+                                                Toast.LENGTH_SHORT).show();
+
+                                        subidaEnCurso = false;
+                                        imagenYaSubida = true;
                                     }
 
-                                    // Se ejecuta si hay algún error al subir la imagen
                                     @Override
                                     public void onError(String requestId, ErrorInfo error) {
+
                                         editImagen.setText("");
-                                        Toast.makeText(PantallaNuevoProducto.this, "Error al subir imagen", Toast.LENGTH_SHORT).show();
+
+                                        Toast.makeText(PantallaNuevoProducto.this,
+                                                "Error al subir imagen",
+                                                Toast.LENGTH_SHORT).show();
+
+                                        subidaEnCurso = false;
+                                        imagenYaSubida = false;
                                     }
 
-                                    // Se ejecuta cuando empieza la subida
                                     @Override public void onStart(String requestId) {}
-                                    // Se ejecuta mientras se va subiendo
                                     @Override public void onProgress(String requestId, long bytes, long totalBytes) {}
-                                    // Se ejecuta si la subida se atrasa por falta de conexión
                                     @Override public void onReschedule(String requestId, ErrorInfo error) {}
                                 })
-                                // dispatch() hace que se suba segundo plano sin bloquear la app
+
                                 .dispatch();
                     }
                 }
         );
 
-        // Botón Google Images
+        // Botón Google Imágenes
         btnGoogle.setOnClickListener(v -> {
+
             String query = editNombre.getText().toString().trim();
-            android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
-            intent.setData(Uri.parse("https://www.google.com/search?tbm=isch&q=" + query));
+
+            android.content.Intent intent =
+                    new android.content.Intent(android.content.Intent.ACTION_VIEW);
+
+            intent.setData(Uri.parse(
+                    "https://www.google.com/search?tbm=isch&q=" + query
+            ));
+
             startActivity(intent);
         });
 
-        // Botón seleccionar imagen
-        btnImagen.setOnClickListener(v -> imagePickerLauncher.launch("image/*"));
+        // Seleccionar imagen
+        btnImagen.setOnClickListener(v ->
+                imagePickerLauncher.launch("image/*")
+        );
 
-        // Botón guardar
+        // Guardar producto
         btnGuardar.setOnClickListener(v -> {
+
             String nombre = editNombre.getText().toString().trim();
             String categoria = editCategoria.getText().toString().trim();
             String precioStr = editPrecio.getText().toString().trim();
@@ -120,6 +176,7 @@ public class PantallaNuevoProducto extends AppCompatActivity {
             if (nombre.isEmpty()) { editNombre.setError("El nombre es obligatorio"); return; }
             if (categoria.isEmpty()) { editCategoria.setError("La categoría es obligatoria"); return; }
             if (precioStr.isEmpty()) { editPrecio.setError("El precio es obligatorio"); return; }
+
             if (imagenSeleccionada == null || imagenSeleccionada.isEmpty()) {
                 Toast.makeText(this, "Selecciona una imagen", Toast.LENGTH_SHORT).show();
                 return;
@@ -137,23 +194,51 @@ public class PantallaNuevoProducto extends AppCompatActivity {
             db.collection(coleccion)
                     .add(producto)
                     .addOnSuccessListener(doc -> {
-                            Toast.makeText(this, "Producto añadido correctamente", Toast.LENGTH_SHORT).show();
-                            editNombre.setText("");
-                            editCategoria.setText("");
-                            editPrecio.setText("");
-                            editImagen.setText("");
 
-                            spinnerColeccion.setSelection(0);
+                        Toast.makeText(this,
+                                "Producto añadido correctamente",
+                                Toast.LENGTH_SHORT).show();
 
-                            imagenSeleccionada = null;
+                        editNombre.setText("");
+                        editCategoria.setText("");
+                        editPrecio.setText("");
+                        editImagen.setText("");
+
+                        spinnerColeccion.setSelection(0);
+
+                        imagenSeleccionada = null;
+                        imagenYaSubida = false;
 
                     })
                     .addOnFailureListener(e ->
-                            Toast.makeText(this, "Error al guardar", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this,
+                                    "Error al guardar",
+                                    Toast.LENGTH_SHORT).show()
                     );
         });
 
+        // Botón volver atrás
+        findViewById(R.id.btnVolver).setOnClickListener(v -> {
+
+            if (subidaEnCurso) {
+                Toast.makeText(this,
+                        "Espera, la imagen se está subiendo",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            getOnBackPressedDispatcher().onBackPressed();
+        });
         // Botón cancelar
-        btnCancelar.setOnClickListener(v -> finish());
+        btnCancelar.setOnClickListener(v -> {
+
+            if (subidaEnCurso) {
+                Toast.makeText(this,
+                        "Espera, la imagen se está subiendo",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+            getOnBackPressedDispatcher().onBackPressed();
+        });
     }
 }

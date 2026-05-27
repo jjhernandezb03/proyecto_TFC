@@ -54,8 +54,6 @@ public class PantallaAdministrador extends AppCompatActivity {
         LinearLayout btnAnadirProducto = findViewById(R.id.btnAnadirProducto);
         btnAnadirProducto.setOnClickListener(view -> {
             Intent intent = new Intent(PantallaAdministrador.this , PantallaNuevoProducto.class);
-            // Esto limpia todo el historial de pantallas anteriores
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
 
 

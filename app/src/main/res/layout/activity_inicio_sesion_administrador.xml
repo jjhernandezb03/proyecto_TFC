@@ -47,6 +47,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Introduce tu correo"
+            android:textColorHint="@color/black"
             android:inputType="textEmailAddress"
             android:textColor="#000" />
 
@@ -75,6 +76,7 @@
             android:id="@+id/editPasswordAdmin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColorHint="@color/black"
             android:hint="Introduce tu contraseña"
             android:inputType="textPassword"
             android:textColor="#000" />

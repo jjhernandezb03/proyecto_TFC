@@ -1,20 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="740dp"
+    android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
-    android:background="@color/orange">
+    android:background="@drawable/fondo_opciones">
 
-    <!-- TÍTULO -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Añadir producto"
-        android:textColor="#2d1a00"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:paddingTop="40dp"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/btnVolver"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/fondo_redondo_transparente"
+            android:backgroundTint="#4Dffffff"
+            android:padding="8dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Añadir productos"
+            android:textColor="#2d1a00"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
 
     <!-- NOMBRE -->
     <TextView
