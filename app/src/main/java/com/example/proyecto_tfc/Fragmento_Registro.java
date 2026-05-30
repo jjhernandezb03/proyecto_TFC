@@ -21,6 +21,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
@@ -146,17 +147,24 @@ public class Fragmento_Registro extends Fragment {
                                             Toast.makeText(getActivity(), "Error al registrar el usuario", Toast.LENGTH_LONG).show();
                                         });
                             } else {
+
                                 /* Este if tiene una instancia llamada FirebaseAuthUserCollisionException que sirve para que dos correos no
                                 se repitan en firebase, y si el correo se repite salta este mensaje debajo del campo. */
                                 if (task.getException() instanceof FirebaseAuthUserCollisionException) {
                                     layoutCorreo.setError("Este correo ya está registrado");
                                 } else {
-                                    // Este mensaje sirve para que te salte cuando quieras crear un usuario que ya este dado de alta en el firebase.
                                     Toast.makeText(getActivity(), "Error al registrar usuario", Toast.LENGTH_LONG).show();
                                 }
                             }
+
                         });
             }
+        });
+
+        ImageButton botonVolver = view.findViewById(R.id.botonVolver);
+        botonVolver.setOnClickListener(v -> {
+            // Con esta linea vuelvo a la pantalla anterior.
+            getParentFragmentManager().popBackStack();
         });
 
         return view;

@@ -14,6 +14,22 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * InicioSesionAdministrador.java
+ *
+ * Activity encargada de gestionar el inicio de sesión de los usuarios administradores
+ * de la aplicación mediante Firebase Authentication.
+ *
+ * Esta clase permite:
+ * - Introducir y validar el correo electrónico del administrador - usuario unico.
+ * - Validar la contraseña antes de realizar la autenticación.
+ * - Iniciar sesión utilizando Firebase Authentication.
+ * - Redirigir a la pantalla principal del panel de administración en caso de éxito.
+ * - Mostrar mensajes de error o confirmación mediante Toast.
+ *
+ *
+ */
+
 public class InicioSesionAdministrador extends AppCompatActivity {
 
     private FirebaseAuth auth;

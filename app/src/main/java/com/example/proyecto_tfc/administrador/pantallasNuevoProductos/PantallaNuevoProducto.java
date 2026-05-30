@@ -57,12 +57,6 @@ public class PantallaNuevoProducto extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pantalla_nuevo_producto);
-
-        // Inicializa Cloudinary
-        Map<String, String> config = new HashMap<>();
-        config.put("cloud_name", "dijpdt4fk");
-        MediaManager.init(this, config);
-
         db = FirebaseFirestore.getInstance();
 
         editNombre = findViewById(R.id.editNombreProducto);
@@ -86,61 +80,49 @@ public class PantallaNuevoProducto extends AppCompatActivity {
         spinnerColeccion.setAdapter(adapter);
 
         // Selector de imagen
+        // registerForActivityResult abre el selector de imágenes del móvil
+        // cuando el usuario elige una imagen, uri contiene la dirección de esa imagen en el móvil
         imagePickerLauncher = registerForActivityResult(
                 new ActivityResultContracts.GetContent(),
                 uri -> {
-
                     if (uri != null) {
 
                         editImagen.setText("Subiendo imagen...");
                         subidaEnCurso = true;
                         imagenYaSubida = false;
 
-                        /*
-                         * SDK de Cloudinary:
-                         * se encarga de toda la comunicación con la API
-                         */
+                        // MediaManager es el SDK de Cloudinary ya configurado con las credenciales de la API,
+                        // con .upload(uri) le enviamos la imagen para que la suba a Cloudinary
                         MediaManager.get().upload(uri)
-
+                                // unsigned indica que usa un preset público sin necesitar clave secreta
                                 .unsigned("shoppingsmart_preset")
-
                                 .callback(new UploadCallback() {
 
                                     @Override
                                     public void onSuccess(String requestId, Map resultData) {
-
-                                        imagenSeleccionada =
-                                                resultData.get("secure_url").toString();
-
+                                        // Si la subida va bien, guarda la URL de la imagen en Cloudinary
+                                        imagenSeleccionada = resultData.get("secure_url").toString();
                                         editImagen.setText("Imagen subida correctamente");
-
-                                        Toast.makeText(PantallaNuevoProducto.this,
-                                                "Imagen subida correctamente",
-                                                Toast.LENGTH_SHORT).show();
-
                                         subidaEnCurso = false;
                                         imagenYaSubida = true;
                                     }
 
                                     @Override
                                     public void onError(String requestId, ErrorInfo error) {
-
+                                        // Si la subida falla, limpia el campo y avisa al usuario
                                         editImagen.setText("");
-
-                                        Toast.makeText(PantallaNuevoProducto.this,
-                                                "Error al subir imagen",
-                                                Toast.LENGTH_SHORT).show();
-
                                         subidaEnCurso = false;
                                         imagenYaSubida = false;
                                     }
 
+                                    // Métodos obligatorios de la interfaz que no se usan aquí
                                     @Override public void onStart(String requestId) {}
                                     @Override public void onProgress(String requestId, long bytes, long totalBytes) {}
                                     @Override public void onReschedule(String requestId, ErrorInfo error) {}
                                 })
-
+                                // dispatch() lanza la subida en segundo plano
                                 .dispatch();
+
                     }
                 }
         );
@@ -149,14 +131,8 @@ public class PantallaNuevoProducto extends AppCompatActivity {
         btnGoogle.setOnClickListener(v -> {
 
             String query = editNombre.getText().toString().trim();
-
-            android.content.Intent intent =
-                    new android.content.Intent(android.content.Intent.ACTION_VIEW);
-
-            intent.setData(Uri.parse(
-                    "https://www.google.com/search?tbm=isch&q=" + query
-            ));
-
+            android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("https://www.google.com/search?tbm=isch&q=" + query));
             startActivity(intent);
         });
 

@@ -30,7 +30,6 @@
 
     </LinearLayout>
 
-    <!-- LISTA DE OUTFITS -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerOutfits"
         android:layout_width="match_parent"

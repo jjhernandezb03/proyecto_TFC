@@ -5,7 +5,6 @@
     android:layout_height="match_parent"
     android:background="@color/blancoOscuro">
 
-    <!-- Fase 1: procesando pago -->
     <LinearLayout
         android:id="@+id/faseProcesando"
         android:layout_width="wrap_content"
@@ -34,7 +33,6 @@
 
     </LinearLayout>
 
-    <!-- Fase 2: pago completado -->
     <LinearLayout
         android:id="@+id/faseCompletado"
         android:layout_width="wrap_content"

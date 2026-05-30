@@ -6,7 +6,6 @@
     android:background="#E8750A"
     android:orientation="vertical">
 
-    <!-- Toolbar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -48,7 +47,6 @@
 
     </LinearLayout>
 
-    <!-- Stats -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="149dp"
@@ -116,7 +114,6 @@
 
     </LinearLayout>
 
-    <!-- Contenido -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="562dp">
@@ -128,7 +125,6 @@
             android:orientation="vertical"
             android:padding="40dp">
 
-            <!-- Título gestión productos -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -138,7 +134,6 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
-            <!-- Añadir producto -->
             <LinearLayout
                 android:id="@+id/btnAnadirProducto"
                 android:layout_width="match_parent"
@@ -199,8 +194,6 @@
 
 
 
-
-            <!-- Modificar producto -->
             <LinearLayout
                 android:id="@+id/btnModificarProducto"
                 android:layout_width="match_parent"
@@ -258,7 +251,6 @@
 
             </LinearLayout>
 
-            <!-- Borrar producto -->
             <LinearLayout
                 android:id="@+id/btnBorrarProducto"
                 android:layout_width="match_parent"
@@ -316,7 +308,6 @@
 
             </LinearLayout>
 
-            <!-- Título gestión usuarios -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -326,7 +317,6 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
-            <!-- Ver usuarios -->
             <LinearLayout
                 android:id="@+id/btnVerUsuarios"
                 android:layout_width="match_parent"
@@ -384,7 +374,6 @@
 
             </LinearLayout>
 
-            <!-- Cerrar sesión -->
             <LinearLayout
                 android:id="@+id/btnCerrarSesion"
                 android:layout_width="match_parent"

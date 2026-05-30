@@ -22,6 +22,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ *
+ * PantallaHistorialCompras.java
+ *
  * Pantalla que muestra el historial de compras del usuario.
  * Carga los productos de la subcolección "historial" de Firestore
  * ordenados por fecha de compra de más reciente a más antiguo.

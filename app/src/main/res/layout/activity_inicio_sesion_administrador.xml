@@ -24,7 +24,6 @@
         android:textColor="#E8750A"
         android:textSize="20sp" />
 
-    <!-- Usuario -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -53,7 +52,6 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Contraseña -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

@@ -12,16 +12,25 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="348dp"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="8dp">
 
+            <ImageButton
+                android:id="@+id/botonVolver"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/fondo_redondo_transparente"
+                android:src="@drawable/baseline_arrow_back_24" />
+
             <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_width="170dp"
+                android:layout_height="36dp"
                 android:layout_weight="1"
                 android:text="Shopping Smart"
                 android:textColor="@color/orange"
@@ -30,7 +39,7 @@
 
             <ImageView
                 android:id="@+id/imageView"
-                android:layout_width="137dp"
+                android:layout_width="82dp"
                 android:layout_height="82dp"
                 android:layout_gravity="right"
                 app:srcCompat="@drawable/logo_portada" />
@@ -73,7 +82,6 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Contraseña -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

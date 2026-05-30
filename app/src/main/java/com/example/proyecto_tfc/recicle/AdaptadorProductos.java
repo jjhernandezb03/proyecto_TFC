@@ -16,6 +16,25 @@ import com.example.proyecto_tfc.R;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * AdapatodorProducto.java
+ *
+ * Clase adaptadora para la gestión y visualización de productos dentro de un RecyclerView.
+ *
+ *
+ * Su función principal es enlazar los datos de los objetos {@link Producto}
+ * con la interfaz gráfica definida en cada elemento de la lista, permitiendo
+ * además la interacción mediante eventos de selección y la realización de
+ * búsquedas dinámicas por nombre.
+ *
+ * La clase soporta dos modos de funcionamiento:
+ * - Modo estándar: muestra la imagen y el nombre del producto.
+ * - Modo probador: muestra únicamente la imagen del producto.
+ *
+ * También mantiene una copia de la colección original de productos para
+ * restaurar los datos tras aplicar filtros de búsqueda.
+ */
 public class AdaptadorProductos extends RecyclerView.Adapter<AdaptadorProductos.EventoViewHolder> {
 
     private List<Producto> listaProductos;

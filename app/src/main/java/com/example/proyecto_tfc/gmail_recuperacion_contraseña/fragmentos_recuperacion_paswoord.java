@@ -21,6 +21,23 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * fragmentos_recuperacion_paswoord.java
+ *
+ * Fragment encargado de gestionar la recuperación de contraseña del usuario
+ * mediante el envío de un correo electrónico a través de Firebase Authentication.
+ *
+ * Este fragment permite:
+ * - Introducir y validar el correo electrónico del usuario.
+ * - Verificar que el formato del correo sea válido.
+ * - Enviar un correo de recuperación de contraseña utilizando FirebaseAuth.
+ * - Mostrar mensajes de confirmación o error mediante Toast.
+ * - Navegar de vuelta al fragmento de inicio de sesión tras el envío.
+ *
+ * La validación del correo se realiza antes de realizar la petición a Firebase
+ * para evitar llamadas innecesarias al servicio.
+ */
+
 public class fragmentos_recuperacion_paswoord extends Fragment {
 
     private FirebaseAuth auth;

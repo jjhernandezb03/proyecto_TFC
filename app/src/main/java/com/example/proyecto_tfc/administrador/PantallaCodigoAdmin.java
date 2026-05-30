@@ -30,6 +30,28 @@ public class PantallaCodigoAdmin extends AppCompatActivity {
     // Código secreto de administrador
     private static final String CODIGO_ADMIN = "15090222Jj.";
 
+
+    /**
+     * PantallaCodigoAdmin.java
+     *
+     * Activity encargada de verificar el código de acceso de administrador
+     * antes de permitir el acceso al inicio de sesión del panel administrativo.
+     *
+     * Esta pantalla actúa como una capa de seguridad adicional, solicitando
+     * un código secreto previamente definido para poder acceder al login de administrador.
+     *
+     * Funcionalidades principales:
+     * - Verificar el código introducido por el usuario.
+     * - Permitir acceso al inicio de sesión del administrador si el código es correcto.
+     * - Bloquear el acceso si el código es incorrecto.
+     * - Permitir volver a la pantalla de selección de acceso.
+     *
+     * El código se valida de forma local antes de continuar con el flujo de navegación.
+     *
+     * @author Jose Joaquín
+     * @version 1.0
+     */
+
     @SuppressLint("MissingInflatedId")
 
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,11 +69,12 @@ public class PantallaCodigoAdmin extends AppCompatActivity {
 
 
 
-        // Referencias a la vista
         botonVerificar = findViewById(R.id.botonVerificar);
         editCodigo = findViewById(R.id.editCodigo);
 
         botonVerificar.setOnClickListener(v -> {
+
+            // Obtiene el código introducido por el usuario
             String codigoIntroducido = "";
             if (editCodigo.getText() != null) {
                 codigoIntroducido = editCodigo.getText().toString().trim();
@@ -62,12 +85,13 @@ public class PantallaCodigoAdmin extends AppCompatActivity {
                 return;
             }
 
+            // Verifica si el código coincide con el código de administrador
             if (codigoIntroducido.equals(CODIGO_ADMIN)) {
                 Toast.makeText(this, "Código correcto", Toast.LENGTH_SHORT).show();
+
                 Intent intent = new Intent(PantallaCodigoAdmin.this, InicioSesionAdministrador.class);
                 startActivity(intent);
-                // Opcional: cerrar esta pantalla para que no vuelva atrás
-                // finish();
+
             } else {
                 Toast.makeText(this, "Código incorrecto", Toast.LENGTH_SHORT).show();
             }

@@ -37,6 +37,24 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+/**
+ * AdaptadorOutfits.java
+ *
+ * Adaptador personalizado para un RecyclerView encargado de mostrar una lista
+ * de outfits guardados por el usuario.
+ *
+ * Cada elemento del RecyclerView representa un outfit e incluye su nombre,
+ * fecha de creación, número de prendas, precio total y miniaturas de los productos
+ * que lo componen.
+ *
+ * Esta clase utiliza un RecyclerView anidado para mostrar las miniaturas de los
+ * productos de cada outfit, reutilizando el AdaptadorProductos en modo de solo imagen.
+ *
+ * Además, gestiona las acciones del usuario mediante:
+ * - Eliminación de outfits con confirmación mediante diálogo.
+ * - Añadir todos los productos del outfit directamente al carrito.
+ *
+ */
 public class AdaptadorOutfits extends RecyclerView.Adapter<AdaptadorOutfits.OutfitViewHolder> {
 
     private List<Outfit> listaOutfits;

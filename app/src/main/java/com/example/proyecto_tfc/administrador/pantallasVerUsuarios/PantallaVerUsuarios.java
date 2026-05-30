@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.proyecto_tfc.R;
-import com.example.proyecto_tfc.administrador.AdaptadorUsuarios;
+import com.example.proyecto_tfc.administrador.pantallasVerUsuarios.AdaptadorUsuarios;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 

@@ -16,6 +16,28 @@ import com.example.proyecto_tfc.administrador.pantallasVerUsuarios.PantallaVerUs
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+
+/**
+ * PantallaAdministrador.java
+ *
+ * Activity principal del panel de administración de la aplicación.
+ *
+ * Esta clase muestra un resumen general del sistema y permite al administrador
+ * gestionar las principales funcionalidades del backend de la aplicación.
+ *
+ * Entre sus funciones principales se incluyen:
+ * - Mostrar el número total de usuarios registrados con rol de cliente.
+ * - Mostrar el número total de productos disponibles en la aplicación.
+ * - Acceder a la pantalla de creación de nuevos productos.
+ * - Acceder a la gestión de productos para eliminar o modificar.
+ * - Visualizar la lista de usuarios registrados.
+ * - Cerrar la sesión del administrador y volver a la pantalla de acceso.
+ *
+ * Los datos se obtienen en tiempo real desde Firebase Firestore,
+ * realizando consultas a las distintas colecciones de la base de datos.
+ *
+ */
+
 public class PantallaAdministrador extends AppCompatActivity {
 
 

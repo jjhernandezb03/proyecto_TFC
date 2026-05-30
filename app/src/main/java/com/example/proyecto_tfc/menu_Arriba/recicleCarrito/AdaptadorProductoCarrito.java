@@ -36,6 +36,26 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * AdaptadorProductoCarrito.java
+ *
+ * Adaptador personalizado para un RecyclerView encargado de mostrar una lista
+ * de productos en la cesta de compra y en el historial de compras de la aplicación.
+ *
+ * Esta clase se encarga de:
+ * - Inflar el diseño de cada elemento de producto.
+ * - Mostrar la información del producto (nombre, categoría, precio e imagen).
+ * - Cargar las imágenes de los productos utilizando la librería Glide.
+ * - Gestionar los eventos de selección y eliminación mediante un listener.
+ * - Permitir un modo historial donde se oculta el botón de eliminar.
+ * - Mostrar la fecha de compra cuando el adaptador se encuentra en modo historial.
+ *
+ * Utiliza el patrón ViewHolder para optimizar el rendimiento del RecyclerView
+ * y mejorar la experiencia de navegación del usuario.
+ *
+ */
+
+
 public class AdaptadorProductoCarrito extends RecyclerView.Adapter<AdaptadorProductoCarrito.CestaViewHolder> {
 
     private List<Producto> listaProductos;

@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * PantallaCarritoCompra.java
+ *
  * Activity que muestra la pantalla del carrito de compras del usuario.
  * Se encarga de cargar los productos desde Firestore, mostrarlos en un RecyclerView
  * y permitir eliminar productos del carrito.

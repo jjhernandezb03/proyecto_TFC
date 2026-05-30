@@ -11,7 +11,13 @@ import android.widget.ImageButton;
 
 import com.example.proyecto_tfc.R;
 
-
+/**
+ * Fragmneto_Terminos
+ * Esta pantalla tiene informacion sobre los termninos y ademas puede volver
+ * a la pantalla anterior de inicio de sesion
+ *
+ *
+ * */
 public class Fragmentos_Terminos extends Fragment {
 
     @Override

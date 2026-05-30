@@ -12,7 +12,6 @@
         android:padding="12dp"
         android:paddingTop="40dp">
 
-        <!-- Cabecera con flecha y título -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -38,7 +37,6 @@
 
         </LinearLayout>
 
-        <!-- Contenido -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="550dp"
@@ -47,7 +45,6 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Icono correo centrado -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="139dp"
@@ -63,7 +60,6 @@
 
             </LinearLayout>
 
-            <!-- Info -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
@@ -73,7 +69,6 @@
                 android:textColor="@color/orange"
                 android:textSize="13sp" />
 
-            <!-- Label correo -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -82,7 +77,6 @@
                 android:textColor="@color/black"
                 android:textSize="13sp" />
 
-            <!-- Campo correo -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutCorreoRecuperacion"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -101,7 +95,6 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Botón enviar -->
             <Button
                 android:id="@+id/btnEnviarCorreo"
                 android:layout_width="match_parent"

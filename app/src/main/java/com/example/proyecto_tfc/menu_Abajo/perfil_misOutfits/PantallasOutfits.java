@@ -34,6 +34,26 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+
+/**
+ * PantallasOutfits.java
+ *
+ * Activity encargada de mostrar los outfits guardados por el usuario.
+ *
+ * Esta clase se encarga de:
+ * - Obtener los outfits almacenados en la subcolección "outfits" de Firestore.
+ * - Mostrar los outfits en un RecyclerView mediante un adaptador personalizado.
+ * - Actualizar la información en tiempo real utilizando SnapshotListener.
+ * - Ordenar los outfits por fecha de creación, mostrando primero los más recientes.
+ * - Permitir la eliminación de outfits mediante su identificador en Firestore.
+ * - Añadir al carrito todos los productos que forman parte de un outfit seleccionado.
+ * - Gestionar la navegación de regreso a la pantalla anterior.
+ *
+ * Cada outfit contiene información como su nombre, fecha de creación y la
+ * colección de productos asociados. Los datos se sincronizan automáticamente
+ * con Firestore para mantener la interfaz actualizada.
+ */
+
 public class PantallasOutfits extends AppCompatActivity {
 
     private RecyclerView recyclerOutfits;

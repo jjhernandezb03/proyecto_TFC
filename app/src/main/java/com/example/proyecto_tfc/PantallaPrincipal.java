@@ -36,9 +36,19 @@ import java.util.List;
 
 /**
  * Pantalla principal de la aplicación.
- * Muestra el catálogo de productos en un RecyclerView con filtros por categoría.
- * Gestiona la navegación hacia los detalles del producto y los menús superior e inferior.
+ *
+ * Esta clase se encarga de:
+ * - Mostrar los productos obtenidos desde Firebase Firestore.
+ * - Filtrar productos por categorías.
+ * - Buscar productos mediante SearchView.
+ * - Gestionar la navegación hacia los detalles de cada producto.
+ * - Controlar el menú superior del carrito.
+ * - Gestionar la navegación inferior mediante fragments.
+ *
+ * Los productos se muestran en un RecyclerView utilizando
+ * un adaptador personalizado.
  */
+
 public class PantallaPrincipal extends AppCompatActivity implements AdaptadorProductos.OnItemClickListener {
 
     private RecyclerView recyclerView;
@@ -156,10 +166,12 @@ public class PantallaPrincipal extends AppCompatActivity implements AdaptadorPro
      * Carga los productos de una única colección de Firestore y reemplaza la lista actual.
      * Usado cuando el usuario selecciona una categoría específica (Ropa, Calzado o Perfume).
      * Es decir, limpia lo que había antes y muestra solo los productos de esa categoría.
+     * a diferencia de cargarTodo que ahi no borra la lista.
      * Por ejemplo: si estás en "Todo" y pulsas "Ropa", solo se cargan productos de Ropa.
      *
      * @param coleccion Nombre de la colección en Firestore ("Ropa", "Calzado" o "Perfume").
      */
+
     public void cargar(String coleccion) {
         lista.clear();
         db.collection(coleccion)
@@ -173,14 +185,16 @@ public class PantallaPrincipal extends AppCompatActivity implements AdaptadorPro
                         }
                     }
                     adapter.notifyDataSetChanged();
-                    // lamada a la funcion actualizar del adaptador
+                    // Actualiza la lista original del adaptador
+                    // para que el buscador funcione correctamenter
                     adapter.actualizarOriginal(lista);
                 });
-    }
+        }
 
     /**
-     * Carga todos los productos de todas las categorías disponibles.
-     * Usado cuando el usuario selecciona el filtro "Todo".
+     * Carga todos los productos disponibles de Firestore.
+     * Se utiliza cuando el usuario selecciona la categoría "Todo",
+     * combinando productos de Ropa, Calzado y Perfume.
      */
     public void cargarTodo() {
         lista.clear();
@@ -201,7 +215,6 @@ public class PantallaPrincipal extends AppCompatActivity implements AdaptadorPro
                 .get()
                 .addOnSuccessListener(query -> {
                     for (DocumentSnapshot doc : query) {
-                        Log.d("DEBUG", doc.getData().toString());
                         Producto p = doc.toObject(Producto.class);
                         if (p != null) {
                             p.setCollection(coleccion);
@@ -209,10 +222,11 @@ public class PantallaPrincipal extends AppCompatActivity implements AdaptadorPro
                         }
                     }
                     adapter.notifyDataSetChanged();
-                    // lamada a la funcion de actualizar del adaptador
+                    // Actualiza la lista original del adaptador
+                    // para que el buscador funcione correctamenter
                     adapter.actualizarOriginal(lista);
                 });
-    }
+        }
 
     /**
      * Inicializa los botones de filtro por categoría y asigna sus listeners.

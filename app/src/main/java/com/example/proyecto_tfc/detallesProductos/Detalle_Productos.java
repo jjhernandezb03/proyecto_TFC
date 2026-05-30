@@ -13,6 +13,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
+ *
+ * Detalle_Productos.java
+ *
  * Activity que muestra el detalle de un producto.
  * permite visualizar la información (nombre, categoría, precio, imagen)
  * y seleccionar una talla antes de añadir el producto al carrito.

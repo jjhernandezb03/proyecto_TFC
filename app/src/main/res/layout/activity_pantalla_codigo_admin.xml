@@ -9,10 +9,6 @@
 
 
 
-
-
-
-
     <ImageButton
         android:id="@+id/botonVolver"
         android:layout_width="36dp"
@@ -68,7 +64,6 @@
 
     </LinearLayout>
 
-    <!-- Icono candado -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -110,7 +105,6 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Info -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -130,7 +124,6 @@
 
     </LinearLayout>
 
-    <!-- Botón verificar -->
     <Button
         android:id="@+id/botonVerificar"
         android:layout_width="match_parent"

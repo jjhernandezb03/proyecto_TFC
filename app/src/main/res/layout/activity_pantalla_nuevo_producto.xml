@@ -34,7 +34,6 @@
 
     </LinearLayout>
 
-    <!-- NOMBRE -->
     <TextView
         android:text="Nombre :"
         android:textColor="#2d1a00"
@@ -45,9 +44,10 @@
         android:id="@+id/editNombreProducto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textColorHint="@color/black"
+        android:textColor="@color/black"
         android:hint="Ej: Camiseta Nike" />
 
-    <!-- COLECCIÓN -->
     <TextView
         android:text="Colección :"
         android:textColor="#2d1a00"
@@ -61,7 +61,6 @@
         android:background="@android:drawable/btn_dropdown"
         android:spinnerMode="dropdown"/>
 
-    <!-- CATEGORÍA -->
     <TextView
         android:text="Categoría :"
         android:layout_width="match_parent"
@@ -70,10 +69,11 @@
     <EditText
         android:id="@+id/editCategoriaProducto"
         android:layout_width="match_parent"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
         android:layout_height="wrap_content"
         android:hint="Ej: camiseta" />
 
-    <!-- PRECIO -->
     <TextView
         android:text="Precio :"
         android:layout_width="match_parent"
@@ -84,9 +84,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:inputType="numberDecimal"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
         android:hint="29.99" />
 
-    <!-- IMAGEN -->
     <TextView
         android:text="Imagen:"
         android:layout_width="match_parent"
@@ -96,10 +97,11 @@
         android:id="@+id/editImagenProducto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
         android:hint="Se rellena automáticamente"
         android:inputType="textUri" />
 
-    <!-- INFO -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -108,23 +110,22 @@
         android:textColor="#555"
         android:layout_marginBottom="10dp"/>
 
-    <!-- BOTÓN GOOGLE -->
     <Button
         android:id="@+id/btnGoogle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/blue"
+        android:textColor="@color/white"
         android:text="Abrir Google Imágenes" />
 
-    <!-- BOTÓN SELECTOR -->
     <Button
         android:id="@+id/btnSeleccionarImagen"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/yellow"
+        android:textColor="@color/white"
         android:text="Seleccionar imagen descargada" />
 
-    <!-- GUARDAR / CANCELAR -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

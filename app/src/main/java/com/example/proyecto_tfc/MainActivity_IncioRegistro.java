@@ -7,6 +7,22 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+
+/**
+ * MainActivity_IncioRegistro.java
+ *
+ * Activity principal encargada de gestionar el acceso al sistema de inicio de sesión
+ * y registro de usuarios mediante la carga de fragmentos.
+ *
+ * Esta clase permite:
+ * - Mostrar el fragmento de inicio de sesión.
+ * - Mostrar el fragmento de registro de usuario.
+ * - Gestionar la navegación entre fragmentos dentro de la misma actividad.
+ *
+ * Funciona como contenedor principal del flujo de autenticación, permitiendo
+ * alternar entre login y registro sin cambiar de Activity.
+ */
+
 public class MainActivity_IncioRegistro extends AppCompatActivity {
 
     /**

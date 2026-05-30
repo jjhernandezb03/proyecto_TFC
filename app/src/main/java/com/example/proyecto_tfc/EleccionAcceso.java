@@ -8,6 +8,21 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.proyecto_tfc.administrador.PantallaCodigoAdmin;
 
+/**
+ * EleccionAcceso.java
+ *
+ * Activity inicial que permite al usuario seleccionar el tipo de acceso
+ * a la aplicación: cliente o administrador.
+ *
+ * Dependiendo de la opción seleccionada, el usuario es redirigido a:
+ * - Flujo de inicio de sesión/registro para clientes.
+ * - Pantalla de verificación de código para administradores.
+ *
+ * Esta pantalla actúa como punto de entrada principal de la aplicación,
+ * separando los flujos de usuario y administrador para mantener la seguridad
+ * y la organización del sistema.
+  **/
+
 public class EleccionAcceso extends AppCompatActivity {
 
     @SuppressLint("MissingInflatedId")

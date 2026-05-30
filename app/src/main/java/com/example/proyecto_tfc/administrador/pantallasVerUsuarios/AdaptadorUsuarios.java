@@ -1,4 +1,4 @@
-package com.example.proyecto_tfc.administrador;
+package com.example.proyecto_tfc.administrador.pantallasVerUsuarios;
 
 import android.view.LayoutInflater;
 import android.view.View;

@@ -26,6 +26,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -182,6 +183,12 @@ public class Fragmento_InicioSesion extends Fragment {
             ((MainActivity_IncioRegistro) getActivity()).loadFragment(new fragmentos_recuperacion_paswoord());
         });
 
+
+        ImageButton botonVolver = view.findViewById(R.id.botonVolver);
+        botonVolver.setOnClickListener(v -> {
+            // Con esta linea vuelvo a la pantalla anterior.
+            getParentFragmentManager().popBackStack();
+        });
 
         return view;
 

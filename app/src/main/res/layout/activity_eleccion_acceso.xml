@@ -44,7 +44,6 @@
             android:textColor="@color/blue"
             android:textSize="14sp" />
 
-        <!-- BOTÓN CLIENTE (PRINCIPAL) -->
         <LinearLayout
             android:id="@+id/boton_cliente"
             android:layout_width="match_parent"
